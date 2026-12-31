@@ -1,7 +1,7 @@
 // Prototypmenyn runt sidan. Den hör inte till webbplatsen: tar du bort mappen
 // prototyp och index.html fungerar hem.html, sok.html och kundvagn.html som vanligt.
 
-const KOD = ""; // Adressen till koden på GitHub. Länken visas först när den är ifylld.
+const KOD = "https://github.com/simonastrandh/amazon-fast-lugnare"; // Lämna tomt för att dölja länken.
 
 const TEXT = {
   sv: {
@@ -49,7 +49,7 @@ function rita() {
     <button class="hel" type="button" data-hel data-nyckel="hel" aria-label="${x.hel}">${ikon("hel")}<span>${x.hel}</span></button>
     <button class="fraga" type="button" data-fraga data-nyckel="fraga" aria-expanded="${oppen}" aria-controls="battre">${x.fraga}${ikon("ner")}</button>
     <section id="battre" class="${oppen ? "oppen" : ""}"><h2 class="gron">${x.battre}</h2>${x[sida][1].map(([r, t]) => `<h3>${r}</h3><p>${t}</p>`).join("")}</section>
-    <footer>${KOD ? `<a href="${KOD}">${x.kod}</a>` : ""}<p>${x.fot}</p></footer>`;
+    <footer>${KOD ? `<a href="${KOD}" target="_blank" rel="noopener">${x.kod}</a>` : ""}<p>${x.fot}</p></footer>`;
   visa.innerHTML = `${ikon("meny")}${x.visa}`;
   if (fokus) meny.querySelector(`[data-nyckel="${fokus}"]`)?.focus();
 }

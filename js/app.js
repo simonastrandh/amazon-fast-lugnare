@@ -380,8 +380,9 @@ const kopknapp = (p) => `<button class="lagg" type="button" data-lagg="${p.id}" 
 const hjarta = (p) => `<button class="hjarta" type="button" data-gilla="${p.id}" aria-pressed="${gillade.includes(p.id)}" aria-label="${t("Spara {0} i listan", p.namn)}">${ikon("hjarta")}</button>`;
 const levtext = (p) => (p.frakt ? (p.pris >= FRI_FRAKT ? p.gratisLev : t("{0}, gratis från 349 kr", p.lev)) : p.lev);
 const resultatkort = (p) => `<article class="resultat"><div class="bildyta"><img class="b-${p.id}" src="${bild(p.id)}" alt="" loading="lazy"></div>${hjarta(p)}
-  <div class="resultattext"><h2>${p.namn}</h2>${betyg(p)}<strong>${kr(p.pris)}</strong><small>${levtext(p)}</small></div>${kopknapp(p)}</article>`;
-const annonskort = (p) => `<article class="annons"><p class="sponsrad">${t("Sponsrad")} <button type="button" data-demo="${t("Säljaren har betalat för att visas här.")}" aria-label="${t("Varför visas annonsen?")}">${ikon("info")}</button></p>
+  <div class="resultattext">${p.sponsrad ? sponsrad() : ""}<h2>${p.namn}</h2>${betyg(p)}<strong>${kr(p.pris)}</strong><small>${levtext(p)}</small></div>${kopknapp(p)}</article>`;
+const sponsrad = () => `<p class="sponsrad">${t("Sponsrad")} <button type="button" data-demo="${t("Säljaren har betalat för att visas här.")}" aria-label="${t("Varför visas annonsen?")}">${ikon("info")}</button></p>`;
+const annonskort = (p) => `<article class="annons">${sponsrad()}
   <img src="${bild(p.id)}" alt="" loading="lazy"><div class="resultattext"><h2>${p.namn}</h2>${betyg(p)}<strong>${kr(p.pris)}</strong><small>${p.lev}</small></div>${kopknapp(p)}</article>`;
 
 /* ---------- Kundvagnssidan ---------- */

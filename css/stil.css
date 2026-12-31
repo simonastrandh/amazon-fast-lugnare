@@ -191,6 +191,7 @@ input[type=checkbox]:checked { background-color: var(--text); border-color: var(
 .annons .lagg { align-self: center; }
 .sponsrad { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; color: var(--text-dampad); }
 .sponsrad button { display: grid; place-items: center; width: 28px; height: 28px; }
+.resultattext .sponsrad { margin: -4px 0; }
 .sponsrad .ikon { width: 16px; height: 16px; }
 .tomt { text-align: center; padding: 48px 24px; color: var(--text-dampad); }
 .tomt h2 { color: var(--text); margin-bottom: 8px; }

@@ -2,9 +2,9 @@
 
 Ett designkoncept: Amazons startsida, sökresultat och kundvagn med samma funktioner men mindre brus. Byggt i ren HTML, CSS och JavaScript.
 
-*A design concept: a calmer take on Amazon's home page, search results and cart. Switch to English in the prototype menu.*
+*Independent practice project, not affiliated with Amazon. A design concept: a calmer take on Amazon's home page, search results and cart. Switch to English in the prototype menu.*
 
-**Fristående övningsprojekt, inte kopplat till Amazon.** Inget går att köpa. Logotyp, ikoner och produktbilder tillhör sina ägare och ska bytas ut innan sidan görs publik.
+**Fristående övningsprojekt, inte kopplat till Amazon.** Inget går att köpa. Logotyp, ikoner, produktnamn och produktbilder tillhör sina ägare och visas bara för att illustrera konceptet. Några produktbilder är AI-genererade och de flesta är AI-uppskalade. Designen och koden är gjorda tillsammans med AI-assistenten Claude.
 
 ## Öppna
 Ladda ner mappen och dubbelklicka på `index.html`. Inget behöver installeras.

@@ -9,7 +9,7 @@ const TEXT = {
     sidor: "Sidor", sprak: "Språk", hel: "Visa i helskärm", visa: "Visa menyn", battre: "Det här är förbättrat", fraga: "Vad är förbättrat?", kod: "Koden på GitHub",
     fot: "Fristående koncept, inte kopplat till Amazon. Den här menyn är inte en del av sidan.",
     start: ["Hem", [["En sak i taget", "Ett stort motiv i stället för ett femtontal rutor som tävlar om blicken."], ["Lugna produktrader", "Neutral bakgrund gör att produkterna står för färgen."], ["Samlad meny", "Två fulla menyrader och en annons blev en enkel rad med sök i mitten."]]],
-    sok: ["Produkter", [["Lättare att jämföra", "Varje kort visar bild, namn, betyg, pris och leverans. Resten finns på varans sida."], ["Filter som går att dölja", "Kolumnen fälls in, så att produkterna får hela bredden."], ["Annonsen är tydlig", "Sponsrat visas på ett ställe och är alltid märkt."]]],
+    sok: ["Produkter", [["Lättare att jämföra", "Varje kort visar bild, namn, betyg, pris och leverans. Resten finns på varans sida."], ["Filter som går att dölja", "Kolumnen fälls in, så att produkterna får hela bredden."], ["Annonsen är tydlig", "Sponsrade varor är alltid märkta."]]],
     kundvagn: ["Kundvagn", [["Grupperat efter säljare", "Nu syns vilka varor som räknas mot gratis leverans."], ["En enda gul knapp", "Vägen till kassan är tydlig, utan reklam bredvid."], ["Tydligare knappar", "Minus minskar antalet och soptunnan tar bort varan."]]],
   },
   en: {
@@ -17,7 +17,7 @@ const TEXT = {
     sidor: "Pages", sprak: "Language", hel: "View full size", visa: "Show menu", battre: "What has improved", fraga: "What's improved?", kod: "Code on GitHub",
     fot: "Independent concept, not affiliated with Amazon. This menu is not part of the site.",
     start: ["Home", [["One thing at a time", "One large image instead of some fifteen tiles competing for attention."], ["Calm product rows", "Neutral backgrounds let the products bring the colour."], ["One simple menu", "Two crowded menu rows and an ad became one row with search in the middle."]]],
-    sok: ["Products", [["Easier to compare", "Each card shows image, name, rating, price and delivery. The rest is on the item's page."], ["Filters you can hide", "The column folds away, giving the products the full width."], ["Ads are clear", "Sponsored items appear in one place and are always labelled."]]],
+    sok: ["Products", [["Easier to compare", "Each card shows image, name, rating, price and delivery. The rest is on the item's page."], ["Filters you can hide", "The column folds away, giving the products the full width."], ["Ads are clear", "Sponsored items are always labelled."]]],
     kundvagn: ["Cart", [["Grouped by seller", "Now you can see which items count towards free delivery."], ["A single yellow button", "The way to checkout is clear, with no ads beside it."], ["Clearer buttons", "Minus lowers the quantity and the bin removes the item."]]],
   },
 };

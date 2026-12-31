@@ -1,0 +1,370 @@
+@font-face { font-family: Inter; src: url("../typsnitt/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Samma värden som variablerna i Figma */
+:root {
+  --navy-900: #131921; --navy-800: #232f3e; --navy-700: #37475a;
+  --text: #0f1111; --text-dampad: #565959; --kant: #d5d9d9;
+  --ljus: #f7f8f8; --ljus-2: #f3f3f3;
+  --orange: #ff9900; --sok: #febd69; --kop: #ffd814; --kop-hover: #f0b800; --fara: #c4161c;
+  --r-s: 4px; --r-m: 8px; --r-full: 999px;
+  --kantluft: 48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 16px/1.5 Inter, system-ui, sans-serif; color: var(--text); background: #fff; }
+h1, h2, h3, p { margin: 0; }
+h1, .sektion h2 { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -.01em; }
+h3, .resultat h2, .annons h2 { font-size: 16px; line-height: 24px; font-weight: 400; }
+small, .finstilt { font-size: 14px; line-height: 20px; color: var(--text-dampad); }
+strong { font-size: 20px; line-height: 28px; font-weight: 700; }
+b { font-size: 14px; line-height: 20px; font-weight: 600; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.ikon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ikon.liten { width: 16px; height: 16px; }
+.dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.understruken, .textknapp { font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.understruken:hover, .textknapp:hover { text-decoration-thickness: 2px; }
+.rund { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-full); }
+.yta { padding: 0 var(--kantluft); max-width: 1536px; margin: 0 auto; }
+.hoppa { position: absolute; left: 8px; top: -60px; z-index: 50; background: #fff; padding: 10px 16px; border-radius: var(--r-m); }
+.hoppa:focus { top: 8px; }
+
+/* Knappar */
+.kop, .morkknapp, .kantknapp, .heroknapp { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: var(--r-full); font-weight: 600; }
+.kop { background: var(--kop); width: 100%; }
+.kop:hover { background: var(--kop-hover); }
+.kop:disabled { background: var(--ljus-2); color: var(--text-dampad); }
+.morkknapp, .heroknapp { background: var(--text); color: #fff; }
+.morkknapp:hover, .heroknapp:hover { background: var(--navy-700); }
+.kantknapp { border: 1px solid var(--text-dampad); }
+
+/* Sidhuvud */
+html { scroll-padding-top: 128px; }
+#huvud { color: #fff; position: sticky; top: 0; z-index: 20; transition: top .25s ease-out; }
+#huvud.hopfalld { top: calc(-1 * var(--dolj, 40px)); }
+.service { position: relative; z-index: 2; background: var(--navy-800); display: flex; justify-content: space-between; padding: 4px 24px; font-size: 14px; font-weight: 500; }
+.service a, .sprakval > button { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: var(--r-s); }
+.service nav { display: flex; gap: 8px; }
+.service .ikon:not(.liten) { width: 20px; height: 20px; }
+.service a:hover, .sprakval > button:hover, .navknapp:hover, #huvud .rund:hover { background: var(--navy-700); }
+.huvudrad { position: relative; z-index: 1; background: var(--navy-900); display: flex; align-items: center; gap: 16px; padding: 12px 24px; }
+.logotyp { padding: 9px 9px 7px; border-radius: var(--r-s); }
+.logotyp img { width: 94px; height: 30px; }
+.sokfalt { flex: 1; min-width: 0; display: flex; position: relative; height: 48px; background: #fff; color: var(--text); border-radius: var(--r-m); }
+.sokfalt:focus-within { box-shadow: 0 0 0 3px var(--orange); }
+.sokfalt input { flex: 1; min-width: 0; border: 0; padding: 0 16px; background: none; outline: 0; appearance: none; }
+.sokfalt input::placeholder { color: var(--text-dampad); opacity: 1; }
+.kategorival { display: flex; align-items: center; gap: 4px; padding: 0 16px; background: var(--ljus-2); border-radius: var(--r-m) 0 0 var(--r-m); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.kategorival:hover { background: #e9ebeb; }
+.sokknapp { width: 56px; display: grid; place-items: center; background: var(--sok); border-radius: 0 var(--r-m) var(--r-m) 0; }
+.sokknapp:hover { background: #f5a83f; }
+.navknapp { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 8px; border-radius: var(--r-s); text-align: left; }
+.navknapp small { display: block; font-size: 12px; line-height: 16px; color: var(--kant); }
+.navknapp b { display: block; }
+.antal { min-width: 24px; padding: 4px; border-radius: var(--r-full); background: var(--orange); color: var(--text); font-size: 12px; line-height: 16px; font-weight: 700; text-align: center; }
+.konto { position: relative; }
+.fall { position: absolute; top: calc(100% + 8px); right: 0; width: 240px; padding: 8px 0; background: #fff; color: var(--text); border-radius: var(--r-m); box-shadow: 0 8px 24px rgb(15 17 17 / .2); }
+.fall a { display: block; padding: 10px 16px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.sprakval { position: relative; }
+#sprakmeny { width: 160px; top: calc(100% + 4px); }
+#sprakmeny button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 16px; font-weight: 500; }
+#sprakmeny button:hover { background: var(--ljus-2); }
+.mobilsprak { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.mobilsprak button { min-height: 44px; border: 1px solid var(--text-dampad); border-radius: var(--r-full); font-size: 14px; font-weight: 600; }
+.mobilsprak button[aria-pressed=true] { background: var(--text); border-color: var(--text); color: #fff; }
+.fall a:hover { background: var(--ljus-2); }
+.fall.bred { left: 0; right: auto; width: min(856px, 100%); padding: 16px 8px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.fall h2 { font-size: 14px; line-height: 20px; font-weight: 600; padding: 8px 16px; }
+#kontomeny a:last-child { border-top: 1px solid var(--kant); margin-top: 8px; padding-top: 14px; }
+.bara-mobil { display: none; }
+
+/* Karusell */
+.karusell { position: relative; }
+.karusellfonster { overflow: hidden; }
+.karusellspar { display: flex; transition: transform .6s ease-in-out; }
+.motiv { flex: 0 0 100%; position: relative; height: 480px; overflow: hidden; display: flex; align-items: center; background: var(--bg); }
+.motiv > div { position: relative; z-index: 1; padding-left: max(var(--kantluft), calc((100% - 1536px) / 2 + var(--kantluft))); margin-top: -40px; }
+.motiv h2 { font-size: clamp(40px, 3.9vw, 56px); line-height: 1.07; font-weight: 800; letter-spacing: -.025em; }
+.motiv p { font-size: 22px; line-height: 32px; margin-top: 16px; }
+.motiv .heroknapp { width: fit-content; margin-top: 24px; }
+.motiv > img { position: absolute; right: 0; top: 0; height: 100%; width: min(50%, 720px); object-fit: contain; object-position: right bottom; }
+.mist { --bg: #d7dce7; } .amber { --bg: #f3bb64; } .lemon { --bg: #fae882; } .peach { --bg: #f2b48f; } .forest { --bg: #1b4539; color: #fff; }
+.forest .heroknapp { background: #fff; color: var(--text); }
+.kontroller { position: absolute; left: max(var(--kantluft), calc((100% - 1536px) / 2 + var(--kantluft))); bottom: 24px; display: flex; align-items: center; padding: 4px; background: #fff; border-radius: var(--r-full); }
+.kontroller button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-full); }
+.kontroller button:hover { background: var(--ljus-2); }
+.kontroller .punkt { width: 24px; }
+.kontroller .punkt::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--text-dampad); transition: width .2s; }
+.kontroller .punkt[aria-current] { width: 40px; }
+.kontroller .punkt[aria-current]::before { width: 24px; background: var(--text); }
+
+/* Rader man bläddrar i */
+.sektion { margin-top: 64px; }
+.karusell + .yta .sektion:first-child { margin-top: 56px; }
+.sektion > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.sektion > header a { white-space: nowrap; font-size: 16px; }
+.bladder { position: relative; }
+.spar { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.spar::-webkit-scrollbar { display: none; }
+.spar > * { scroll-snap-align: start; }
+.spar :focus-visible { outline-offset: -3px; }
+.pil { position: absolute; z-index: 2; top: calc((100vw - 2 * var(--kantluft) - 72px) / 8 - 24px); width: 48px; height: 48px; display: grid; place-items: center; background: #fff; border-radius: var(--r-m); box-shadow: 0 2px 10px rgb(15 17 17 / .16); }
+@media (min-width: 1536px) { .pil { top: 147px; } }
+.pil:hover { background: var(--ljus-2); }
+.pil.fram { right: -24px; } .pil.bak { left: -24px; }
+.kort { display: flex; flex-direction: column; border-radius: var(--r-m); }
+.ruta { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-m); background: var(--ljus); margin-bottom: 16px; }
+.kort:hover .kortnamn { text-decoration: underline; text-underline-offset: 3px; }
+.b-m125 { object-position: left; }
+.ruta.b-vagg-kabel { object-fit: contain; }
+.teman .spar { grid-auto-columns: 152px; }
+.teman .pil { top: 32px; }
+.tema { text-align: center; }
+.tema img { margin: 0 auto 12px; transition: transform .2s; }
+.tema:hover img { transform: translateY(-3px); }
+
+/* Färgade kort */
+.idekort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 64px 0 80px; }
+.idekortet { border: 1px solid var(--kant); border-radius: var(--r-m); padding: 24px; }
+.idekortet h2, .grupp h2, .summering h2 { font-size: 20px; line-height: 28px; font-weight: 700; }
+.fyra { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 20px; }
+.fargruta { display: block; background: var(--bg); border-radius: var(--r-m); overflow: hidden; margin-bottom: 8px; }
+.fargruta img { width: 100%; aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
+.fyra a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.idekortet .understruken { font-size: 16px; }
+.sage { --bg: #dde9df; } .mist2 { --bg: #e0e7f0; } .sand { --bg: #f6e5d8; }
+
+/* Sökresultat */
+.sok { padding-top: 40px; padding-bottom: 80px; }
+.sokhuvud { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+.sokhuvud p { font-size: 14px; line-height: 20px; color: var(--text-dampad); }
+.sokhuvud .understruken { font-weight: 400; margin-left: 4px; }
+.sortera { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px 0 16px; border: 1px solid var(--kant); border-radius: var(--r-full); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.sortera:hover, .pillerknapp:hover { border-color: var(--text-dampad); }
+.sortera:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.sortera select { border: 0; background: none; outline: 0; min-height: 42px; cursor: pointer; }
+.soklayout { display: grid; grid-template-columns: 264px 1fr; column-gap: 48px; row-gap: 24px; align-items: start; }
+.verktyg { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+.pillerknapp { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--kant); border-radius: var(--r-full); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.pillerknapp .ikon { width: 20px; height: 20px; }
+#valda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.etikett { display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 8px 0 12px; background: var(--ljus); border: 1px solid var(--kant); border-radius: var(--r-full); font-size: 14px; font-weight: 500; }
+.etikett:hover { background: var(--ljus-2); }
+#filter details { border-bottom: 1px solid var(--kant); padding: 4px 0; }
+#filter details[open] { padding-bottom: 16px; }
+summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .ikon { width: 20px; height: 20px; transition: transform .2s; }
+details[open] summary .ikon { transform: rotate(180deg); }
+.kryss { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; cursor: pointer; }
+input[type=checkbox] { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--text-dampad); border-radius: var(--r-s); background: #fff center / 16px no-repeat; cursor: pointer; }
+input[type=checkbox]:checked { background-color: var(--text); border-color: var(--text); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 5 5 9-10'/%3E%3C/svg%3E"); }
+.dolda { grid-template-columns: auto 1fr; column-gap: 12px; }
+.dolda #filter { display: none; }
+#resultat { min-width: 0; }
+.dolda #resultat { grid-column: 1 / -1; }
+.galler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.dolda .galler { grid-template-columns: repeat(4, 1fr); }
+.resultat { position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 16px 12px; }
+.bildyta { grid-column: 1 / -1; background: var(--ljus); border-radius: var(--r-m); overflow: hidden; }
+.bildyta img { width: 100%; aspect-ratio: 328 / 280; object-fit: cover; }
+.resultattext { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.resultattext small { text-wrap: pretty; }
+.betyg { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; color: var(--text-dampad); }
+.stjarna { width: 16px; height: 16px; fill: var(--orange); }
+.lagg { align-self: end; width: 44px; height: 44px; display: grid; place-items: center; background: var(--kop); border-radius: var(--r-full); }
+.lagg:hover { background: var(--kop-hover); }
+.lagg.tillagd { background: var(--text); color: #fff; }
+.hjarta { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; display: grid; place-items: center; background: #fff; border-radius: var(--r-full); }
+.hjarta .ikon { width: 20px; height: 20px; }
+.hjarta:hover { background: var(--ljus-2); }
+.hjarta[aria-pressed=true] .ikon { fill: currentColor; }
+.annons { grid-column: 1 / -1; display: grid; grid-template-columns: 164px 1fr auto; gap: 8px 24px; align-items: center; padding: 16px 24px 24px; background: var(--ljus); border-radius: var(--r-m); }
+.annons > img { width: 164px; }
+.annons .lagg { align-self: center; }
+.sponsrad { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; color: var(--text-dampad); }
+.sponsrad button { display: grid; place-items: center; width: 28px; height: 28px; }
+.sponsrad .ikon { width: 16px; height: 16px; }
+.tomt { text-align: center; padding: 48px 24px; color: var(--text-dampad); }
+.tomt h2 { color: var(--text); margin-bottom: 8px; }
+.tomt .morkknapp { width: fit-content; margin: 24px auto 0; }
+
+/* Paneler */
+.panel { margin: 0; padding: 0; border: 0; height: 100dvh; max-height: none; width: min(420px, 84vw); max-width: none; color: var(--text); background: #fff; box-shadow: 0 0 32px rgb(15 17 17 / .35); }
+.panel[open] { display: flex; flex-direction: column; }
+.panel.hoger { margin-left: auto; }
+.panel::backdrop { background: rgb(15 17 17 / .5); }
+.panel[open], .panel[open]::backdrop { animation: tona .25s ease-out; }
+.panel.hoger[open] { animation: fran-hoger .25s ease-out; }
+.panel.vanster[open] { animation: fran-vanster .25s ease-out; }
+@keyframes tona { from { opacity: 0; } }
+@keyframes fran-hoger { from { transform: translateX(100%); } }
+@keyframes fran-vanster { from { transform: translateX(-100%); } }
+.paneltopp { display: flex; justify-content: space-between; align-items: center; padding: 16px 12px 12px 24px; }
+.paneltopp h2 { font-size: 28px; line-height: 36px; font-weight: 800; }
+.panelinnehall { flex: 1; overflow-y: auto; padding: 0 24px 24px; }
+.panelfot { padding: 16px 24px 24px; border-top: 1px solid var(--kant); display: grid; gap: 16px; }
+.panelfot.tva > * { padding: 0 16px; white-space: nowrap; }
+.panelfot.tva { grid-template-columns: auto 1fr; gap: 8px; }
+.panelvara { position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 12px 0; }
+.panelvara img, .vagnvara img, .sparad img { border-radius: var(--r-m); object-fit: cover; background: var(--ljus); aspect-ratio: 1; height: auto; }
+.panelvara h3 { padding-right: 36px; }
+.soptunna { position: absolute; right: -11px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--fara); border-radius: var(--r-full); }
+.soptunna:hover { background: #fdeeee; }
+.soptunna .ikon { width: 22px; height: 22px; }
+.antalsval { display: inline-flex; align-items: center; justify-content: space-between; width: 124px; height: 44px; margin-top: 8px; border: 1px solid var(--kant); border-radius: var(--r-full); }
+.antalsval button { width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--r-full); }
+.antalsval button:not(:disabled):hover { background: var(--ljus-2); }
+.antalsval button:disabled { color: #b5baba; }
+.antalsval .ikon { width: 20px; height: 20px; }
+.antalsval output { font-size: 14px; font-weight: 600; }
+.rad { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.fraktruta { background: var(--ljus); border-radius: var(--r-m); padding: 16px; }
+.fraktruta p { font-size: 14px; line-height: 20px; color: var(--text-dampad); }
+.fraktruta p + p { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.fraktruta .understruken { color: var(--text); font-weight: 400; }
+.menylista a { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; }
+.menylista details { border-bottom: 1px solid var(--kant); }
+.menylista details[open] { padding-bottom: 8px; }
+.menylista summary { min-height: 52px; font-size: 16px; }
+.menyservice { padding-top: 8px; }
+
+/* Kundvagnssidan */
+.kundvagn { padding-top: 40px; padding-bottom: 80px; }
+.vagnlayout { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: start; }
+.vagnlayout > .varor:only-child { grid-column: 1 / -1; }
+.varor { display: grid; gap: 24px; }
+.vagnhuvud { display: flex; justify-content: space-between; align-items: center; }
+.vagnhuvud .textknapp { min-height: 44px; }
+.grupp { border: 1px solid var(--kant); border-radius: var(--r-m); padding: 24px; display: grid; gap: 24px; }
+.grupp.tomt { display: block; }
+.grupp > header h2 { margin-bottom: 4px; }
+.vagnvara { position: relative; display: grid; grid-template-columns: 20px 144px 1fr; gap: 24px; }
+.vagnvara > input { margin-top: 6px; }
+.varutext { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.varutext h3 { padding-right: 36px; }
+.vagnvara .soptunna { top: -10px; }
+.val { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+.val span { display: flex; gap: 20px; margin-top: 8px; }
+.val .textknapp { min-height: 44px; }
+.matare { height: 8px; margin: 8px 0; border-radius: 4px; background: var(--kant); overflow: hidden; }
+.matare span { display: block; height: 100%; background: var(--orange); border-radius: 4px; }
+.sparad { display: grid; grid-template-columns: 72px 1fr auto; gap: 16px; align-items: center; }
+.sparad .textknapp { min-height: 44px; }
+.summering { position: sticky; top: 136px; border: 1px solid var(--kant); border-radius: var(--r-m); padding: 24px; display: grid; gap: 16px; }
+.delsumma { border-top: 1px solid var(--kant); padding-top: 16px; }
+.kassarad { display: none; }
+
+/* Meddelande och sidfot */
+#meddelande { position: fixed; z-index: 60; left: 50%; bottom: 24px; transform: translate(-50%, 24px); width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--text); color: #fff; border-radius: var(--r-m); font-size: 14px; line-height: 20px; opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+#meddelande.syns { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+#meddelande button { min-height: 32px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.panel #meddelande { position: absolute; }
+#fot { background: var(--navy-800); color: #fff; padding: 32px var(--kantluft); font-size: 14px; }
+#fot strong { font-size: inherit; }
+
+@media (max-width: 1240px) {
+  .dolda .galler { grid-template-columns: repeat(3, 1fr); }
+  .galler { grid-template-columns: repeat(2, 1fr); }
+  .vagnlayout { grid-template-columns: 1fr 340px; gap: 32px; }
+  .huvudrad { gap: 8px; }
+  .fyra { gap: 12px; }
+}
+
+/* Mobil */
+@media (max-width: 900px) {
+  :root { --kantluft: 16px; }
+  .bara-dator { display: none !important; }
+  .bara-mobil { display: grid; }
+  #huvud { display: flex; flex-direction: column; }
+  #huvud { pointer-events: none; }
+  .huvudrad, .service { pointer-events: auto; }
+  .service { order: 2; z-index: 0; padding: 4px 8px; transition: transform .25s ease-out, visibility .25s; }
+  .hopfalld .service { transform: translateY(-100%); visibility: hidden; }
+  .service nav, .kategorival { display: none; }
+  .service a { height: 40px; }
+  .huvudrad { flex-wrap: wrap; gap: 0; padding: 8px 8px 12px; }
+  .logotyp { margin-right: auto; }
+  .navknapp { min-width: 44px; min-height: 44px; justify-content: center; }
+  .sokfalt { order: 5; flex: 0 0 calc(100% - 16px); margin: 4px 8px 0; }
+
+  .motiv { flex-direction: column; align-items: flex-start; height: 476px; }
+  .motiv > div { padding: 24px 16px 0; margin: 0; }
+  .motiv h2 { font-size: 36px; line-height: 40px; }
+  .motiv p { font-size: 16px; line-height: 24px; margin-top: 8px; }
+  .motiv .heroknapp { margin-top: 16px; }
+  .motiv > img { top: auto; bottom: 0; width: 100%; height: 260px; object-fit: contain; object-position: right bottom; }
+  .kontroller { position: static; justify-content: center; padding: 6px 0; }
+  .kontroller button { width: 44px; height: 44px; }
+  .kontroller .punkt { width: 28px; }
+
+  .sektion { margin-top: 48px; }
+  .karusell + .yta .sektion:first-child { margin-top: 24px; }
+  .sektion > header { margin-bottom: 16px; }
+  .sektion h2 { font-size: 22px; line-height: 28px; }
+  .spar { grid-auto-columns: 160px; gap: 12px; margin: 0 -16px; padding: 0 16px; scroll-padding: 16px; }
+  .teman .spar { grid-auto-columns: 104px; gap: 8px; }
+  .tema { font-size: 14px; line-height: 20px; }
+  .tema img { width: 88px; height: 88px; }
+  .pil { display: none; }
+  .ruta { margin-bottom: 12px; }
+  .idekort { grid-template-columns: 1fr; gap: 16px; margin: 48px 0; }
+
+  .sok { padding-top: 24px; padding-bottom: 48px; }
+  .sokhuvud { display: contents; }
+  .sokhuvud > div { margin-bottom: 20px; }
+  .sokhuvud .understruken { display: block; margin: 4px 0 0; }
+  .sok { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .sokhuvud > div { grid-column: 1 / -1; }
+  .sortera { grid-column: 2; grid-row: 2; justify-self: start; max-width: 100%; }
+  .soklayout, .verktyg { display: contents; }
+  #filterknapp { grid-column: 1; grid-row: 2; }
+  #valda { grid-column: 1 / -1; margin-top: 16px; }
+  #valda:empty { display: none; }
+  #resultat { grid-column: 1 / -1; margin-top: 24px; }
+  .panel .kryss { min-height: 44px; }
+  .dolda #filter { display: block; }
+  .galler, .dolda .galler { grid-template-columns: 1fr; gap: 0; }
+  .resultat { grid-template-columns: 132px 1fr 44px; grid-template-rows: auto; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--kant); }
+  .resultat:first-child { padding-top: 0; }
+  .bildyta { grid-column: auto; align-self: start; }
+  .hjarta { top: 16px; right: 0; width: 44px; height: 44px; }
+  .resultat:first-child .hjarta { top: -4px; }
+  .resultat .lagg { padding: 0; }
+  .annons { grid-template-columns: 116px 1fr 44px; gap: 8px 12px; padding: 8px 12px 16px; margin: 20px 0; }
+  .annons > img { width: 116px; align-self: start; }
+  .annons .lagg { align-self: end; }
+
+  .panel { width: 326px; max-width: 88vw; }
+  .paneltopp { padding-left: 20px; }
+  .panelinnehall { padding: 0 20px 20px; }
+  .panelfot { padding: 16px 20px 24px; }
+
+  .kundvagn { padding-top: 24px; padding-bottom: 32px; }
+  .vagnlayout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .varor { gap: 16px; }
+  .grupp { padding: 16px; gap: 20px; }
+  .vagnvara { grid-template-columns: 20px 88px 1fr; gap: 12px; }
+  .val { flex-direction: column; align-items: flex-start; }
+  .val span { margin-top: 0; }
+  .sparad { grid-template-columns: 72px 1fr; }
+  .sparad .textknapp { grid-column: 2; text-align: left; }
+  .summering { position: static; }
+  .summering .kop, .extra { display: none; }
+  .kassarad { position: fixed; z-index: 15; inset: auto 0 0; display: flex; align-items: center; gap: 24px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--kant); }
+  .kassarad > span { white-space: nowrap; }
+  .kassarad small { display: block; }
+  body[data-sida=kundvagn] #meddelande { bottom: 92px; }
+  body[data-sida=kundvagn] #fot { padding-bottom: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

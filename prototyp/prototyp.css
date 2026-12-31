@@ -1,0 +1,64 @@
+/* Prototypmenyn. Egna färger, så att den inte ser ut som en del av sidan. */
+@font-face { font-family: Inter; src: url("../typsnitt/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --papper: #faf9f5; --sten: #e2dfd6; --black: #212522; --dampad: #5c615c; --gron: #1f5c4a; --linje: #d6d3c9; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 320px minmax(0, 1fr); background: var(--sten); color: var(--black); font: 400 14px/20px Inter, system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; font-size: inherit; line-height: inherit; }
+h2, h3 { font-weight: 600; }
+button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; border-radius: 8px; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gron); outline-offset: 2px; }
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+main { padding: 24px 32px; min-width: 0; min-height: 0; }
+iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 12px; background: #fff; }
+.gron { color: var(--gron); font-weight: 600; }
+
+#meny { background: var(--papper); padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -.01em; margin: 8px 0; }
+#meny p:not(.gron) { color: var(--dampad); }
+.sprak { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.sprak button { min-height: 40px; border: 1px solid var(--linje); }
+.kort, .fraga { display: none; }
+nav { display: grid; gap: 4px; }
+nav button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; }
+.sprak button:hover, nav button:hover, .hel:hover { background: #efede5; }
+.sprak [aria-pressed=true], nav [aria-current] { background: var(--gron) !important; border-color: var(--gron); color: var(--papper); }
+button.hel { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--linje); }
+#battre { border-top: 1px solid var(--linje); padding-top: 18px; }
+#battre h3 { margin-top: 14px; }
+footer { margin-top: auto; }
+footer p { font-size: 12px; line-height: 16px; }
+footer a { display: inline-block; padding: 8px 0; font-weight: 600; color: inherit; text-underline-offset: 3px; }
+
+/* Helskärm */
+body.hel { display: block; }
+.hel #meny { display: none; }
+.hel main { padding: 0; height: 100%; }
+.hel iframe { border-radius: 0; }
+#visa { position: fixed; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; background: var(--gron); color: var(--papper); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
+#visa:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px var(--gron); }
+
+/* Mobil */
+@media (max-width: 900px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  main { padding: 0; }
+  iframe { border-radius: 0; }
+  #meny { display: grid; grid-template-columns: auto auto 1fr 44px; align-items: center; gap: 4px 8px; padding: 6px 12px 10px; max-height: 80dvh; }
+  .intro h1, .intro p:not(.gron), #battre h2, .lang { display: none; }
+  .kort { display: inline; }
+  .sprak { grid-template-columns: 40px 40px; }
+  .fraga { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-height: 44px; font-weight: 500; order: 1; }
+  .fraga svg { width: 16px; height: 16px; }
+  .fraga[aria-expanded=true] svg { transform: rotate(180deg); }
+  button.hel { order: 2; border: 0; }
+  button.hel span { display: none; }
+  nav { order: 3; grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
+  nav button { justify-content: center; border: 1px solid var(--linje); }
+  nav svg { display: none; }
+  #battre, #meny footer { display: none; order: 4; grid-column: 1 / -1; }
+  #battre.oppen, .oppen + footer { display: block; }
+  #battre { border: 0; padding: 0 4px; }
+  footer { padding: 8px 4px; }
+  #visa { left: 16px; bottom: 16px; }
+  [data-sida=kundvagn] #visa { bottom: 92px; } /* ovanför kassaraden */
+}
